@@ -1,0 +1,12 @@
+project: savantenvs/XenonRecomp
+target: fuzz_xdbf
+
+cmds:
+  - cmd: /mayhem/fuzz_xdbf
+    libfuzzer: true
+    timeout: 10
+    max_length: 1048576
+
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/fuzz_xdbf/testsuite
